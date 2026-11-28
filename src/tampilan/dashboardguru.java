@@ -26,8 +26,8 @@ public class dashboardguru extends javax.swing.JFrame {
     public dashboardguru() {
         UITheme.setup();
         initComponents();
-        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
-        UITheme.applyWindowIcon(this);
+        UITheme.enableResponsiveSidebar(this, jPanel1, 248);
+        UITheme.configureFullscreenWindow(this, 920, 540, false);
 
         ImageIcon logoIcon = UITheme.getScaledIcon("/resource/logosekolah.png", 42, 48);
         if (logoIcon != null) {
@@ -66,24 +66,34 @@ public class dashboardguru extends javax.swing.JFrame {
         }
     }
 
-    private void bukaHalamanInternal(JInternalFrame frame, JButton tombolAktif, String judulHalaman) {
+    private void bukaHalamanInternal(final JInternalFrame frame, JButton tombolAktif, String judulHalaman) {
         try {
             lblPageTitle.setText(judulHalaman);
             UITheme.setActiveSidebar(tombolAktif, navButtons);
             desktop.removeAll();
-            frame.setBorder(null);
-            if (frame.getUI() instanceof javax.swing.plaf.basic.BasicInternalFrameUI) {
-                ((javax.swing.plaf.basic.BasicInternalFrameUI) frame.getUI()).setNorthPane(null);
-            }
+            UITheme.prepareInternalFrame(frame);
             desktop.add(frame);
+            int dw = Math.max(100, desktop.getWidth());
+            int dh = Math.max(100, desktop.getHeight());
+            frame.setBounds(0, 0, dw, dh);
             frame.setVisible(true);
             try {
                 frame.setMaximum(true);
             } catch (PropertyVetoException ex) {
-                frame.setSize(desktop.getWidth(), desktop.getHeight());
+                frame.setBounds(0, 0, dw, dh);
             }
             desktop.revalidate();
             desktop.repaint();
+            javax.swing.SwingUtilities.invokeLater(new Runnable() {
+                @Override
+                public void run() {
+                    if (desktop.getWidth() > 0 && desktop.getHeight() > 0) {
+                        frame.setBounds(0, 0, desktop.getWidth(), desktop.getHeight());
+                        frame.revalidate();
+                        frame.repaint();
+                    }
+                }
+            });
         } catch (Exception e) {
             System.err.println("Gagal memuat halaman internal guru: " + e.getMessage());
         }
@@ -277,7 +287,7 @@ public class dashboardguru extends javax.swing.JFrame {
                 .addComponent(babsen, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
                 .addComponent(bnilai, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 328, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 140, Short.MAX_VALUE)
                 .addComponent(logout, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18))
         );
@@ -334,7 +344,7 @@ public class dashboardguru extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(28, 28, 28)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblPageTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 540, Short.MAX_VALUE)
+                    .addComponent(lblPageTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 320, Short.MAX_VALUE)
                     .addComponent(lblHeaderSub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addComponent(pnlUserBadge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -364,7 +374,7 @@ public class dashboardguru extends javax.swing.JFrame {
         desktop.setLayout(desktopLayout);
         desktopLayout.setHorizontalGroup(
             desktopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1032, Short.MAX_VALUE)
+            .addGap(0, 680, Short.MAX_VALUE)
         );
         desktopLayout.setVerticalGroup(
             desktopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -396,23 +406,7 @@ public class dashboardguru extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void babsenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_babsenActionPerformed
-        lblPageTitle.setText("Presensi Kehadiran Siswa");
-        UITheme.setActiveSidebar(babsen, navButtons);
-        desktop.removeAll();
-        panel_absen pa = new panel_absen(desktop);
-        pa.setBorder(null);
-        if (pa.getUI() instanceof javax.swing.plaf.basic.BasicInternalFrameUI) {
-            ((javax.swing.plaf.basic.BasicInternalFrameUI) pa.getUI()).setNorthPane(null);
-        }
-        desktop.add(pa);
-        pa.setVisible(true);
-        try {
-            pa.setMaximum(true);
-        } catch (PropertyVetoException e) {
-            pa.setSize(desktop.getWidth(), desktop.getHeight());
-        }
-        desktop.revalidate();
-        desktop.repaint();
+        bukaHalamanInternal(new panel_absen(desktop), babsen, "Presensi Kehadiran Siswa");
     }//GEN-LAST:event_babsenActionPerformed
 
     private void desktopComponentResized(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_desktopComponentResized

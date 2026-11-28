@@ -121,12 +121,14 @@ public class panel_absen extends javax.swing.JInternalFrame {
 
         jPanel3.setBackground(new java.awt.Color(241, 245, 249));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(15, 23, 42));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Pilih Layanan Presensi Akademik");
 
         lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(100, 116, 139));
+        lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSubtitle.setText("Silakan pilih jenis pencatatan kehadiran yang ingin Anda kelola");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -147,7 +149,7 @@ public class panel_absen extends javax.swing.JInternalFrame {
                 .addComponent(jLabel1)
                 .addGap(6, 6, 6)
                 .addComponent(lblSubtitle)
-                .addGap(20, 20, 20))
+                .addGap(16, 16, 16))
         );
 
         jpanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -212,8 +214,8 @@ public class panel_absen extends javax.swing.JInternalFrame {
                 .addGap(22, 22, 22)
                 .addComponent(lblTitleSiswa, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
-                .addComponent(lblDescSiswa, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addComponent(lblDescSiswa, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
                 .addComponent(btnBukaSiswa, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32))
         );
@@ -245,7 +247,7 @@ public class panel_absen extends javax.swing.JInternalFrame {
         lblDescGuru.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblDescGuru.setForeground(new java.awt.Color(100, 116, 139));
         lblDescGuru.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblDescGuru.setText("<html><div style='text-align:center;'>Catat kehadiran harian guru pengajar, keterangan izin/tugas,<br>dan cetak laporan rekapitulasi kehadiran guru.</div></html>");
+        lblDescGuru.setText("<html><div style='text-align:center;'>Catat kehadiran harian guru pengajar,<br>keterangan izin, dan cetak rekap kehadiran.</div></html>");
 
         btnBukaGuru.setBackground(new java.awt.Color(37, 99, 235));
         btnBukaGuru.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -280,8 +282,8 @@ public class panel_absen extends javax.swing.JInternalFrame {
                 .addGap(22, 22, 22)
                 .addComponent(lblTitleGuru, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
-                .addComponent(lblDescGuru, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addComponent(lblDescGuru, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
                 .addComponent(btnBukaGuru, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32))
         );
@@ -292,21 +294,21 @@ public class panel_absen extends javax.swing.JInternalFrame {
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                .addGap(28, 28, 28)
-                .addComponent(jpanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(24, 24, 24)
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(28, 28, 28))
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addComponent(jpanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(20, Short.MAX_VALUE))
         );
         pnlBackgroundLayout.setVerticalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jpanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

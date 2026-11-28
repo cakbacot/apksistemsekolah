@@ -26,6 +26,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
     public homedashboardguru() {
         UITheme.setup();
         initComponents();
+        UITheme.prepareInternalFrame(this);
         applyCardStyling();
         aturJudulDiagram();
         tampilkanDiagramSiswa();
@@ -369,7 +370,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
             .addGroup(pnlKpiKelasLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addGroup(pnlKpiKelasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitleKpi1, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
+                    .addComponent(lblTitleKpi1, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
                     .addComponent(lblValKelas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblSubKpi1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(22, 22, 22))
@@ -408,7 +409,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
             .addGroup(pnlKpiSiswaLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addGroup(pnlKpiSiswaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitleKpi2, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
+                    .addComponent(lblTitleKpi2, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
                     .addComponent(lblValSiswa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblSubKpi2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(22, 22, 22))
@@ -447,7 +448,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
             .addGroup(pnlKpiHadirLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addGroup(pnlKpiHadirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitleKpi3, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
+                    .addComponent(lblTitleKpi3, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
                     .addComponent(lblValHadir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblSubKpi3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(22, 22, 22))
@@ -476,7 +477,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
         lblSubSiswa.setText("Perbandingan siswa laki-laki dan perempuan");
 
         panelDiagram.setBackground(new java.awt.Color(255, 255, 255));
-        panelDiagram.setPreferredSize(new java.awt.Dimension(400, 280));
+        panelDiagram.setPreferredSize(new java.awt.Dimension(280, 220));
         panelDiagram.setLayout(new java.awt.BorderLayout());
 
         javax.swing.GroupLayout pnlCardSiswaLayout = new javax.swing.GroupLayout(pnlCardSiswa);
@@ -487,8 +488,8 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
                 .addGap(24, 24, 24)
                 .addGroup(pnlCardSiswaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(tkelas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblSubSiswa, javax.swing.GroupLayout.DEFAULT_SIZE, 430, Short.MAX_VALUE)
-                    .addComponent(panelDiagram, javax.swing.GroupLayout.DEFAULT_SIZE, 430, Short.MAX_VALUE))
+                    .addComponent(lblSubSiswa, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                    .addComponent(panelDiagram, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE))
                 .addGap(24, 24, 24))
         );
         pnlCardSiswaLayout.setVerticalGroup(
@@ -499,7 +500,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
                 .addGap(2, 2, 2)
                 .addComponent(lblSubSiswa)
                 .addGap(14, 14, 14)
-                .addComponent(panelDiagram, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                .addComponent(panelDiagram, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
                 .addGap(18, 18, 18))
         );
 
@@ -515,7 +516,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
         lblSubAbsen.setText("Rasio kehadiran dan ketidakhadiran siswa");
 
         pnlAbsen.setBackground(new java.awt.Color(255, 255, 255));
-        pnlAbsen.setPreferredSize(new java.awt.Dimension(400, 280));
+        pnlAbsen.setPreferredSize(new java.awt.Dimension(280, 220));
         pnlAbsen.setLayout(new java.awt.BorderLayout());
 
         javax.swing.GroupLayout pnlCardAbsenLayout = new javax.swing.GroupLayout(pnlCardAbsen);
@@ -526,8 +527,8 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
                 .addGap(24, 24, 24)
                 .addGroup(pnlCardAbsenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblSubAbsen, javax.swing.GroupLayout.DEFAULT_SIZE, 430, Short.MAX_VALUE)
-                    .addComponent(pnlAbsen, javax.swing.GroupLayout.DEFAULT_SIZE, 430, Short.MAX_VALUE))
+                    .addComponent(lblSubAbsen, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                    .addComponent(pnlAbsen, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE))
                 .addGap(24, 24, 24))
         );
         pnlCardAbsenLayout.setVerticalGroup(
@@ -538,7 +539,7 @@ public class homedashboardguru extends javax.swing.JInternalFrame {
                 .addGap(2, 2, 2)
                 .addComponent(lblSubAbsen)
                 .addGap(14, 14, 14)
-                .addComponent(pnlAbsen, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                .addComponent(pnlAbsen, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
                 .addGap(18, 18, 18))
         );
 

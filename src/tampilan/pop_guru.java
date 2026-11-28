@@ -23,8 +23,8 @@ public class pop_guru extends javax.swing.JFrame {
     public pop_guru(javax.swing.JTextField target) {
         UITheme.setup();
         initComponents();
-        UITheme.applyWindowIcon(this);
         applyModernTheme();
+        UITheme.configureResponsiveWindow(this, null, 0.56, 0.65, 680, 460, 480, 360);
         this.fieldTarget = target;
         loadData();
     }

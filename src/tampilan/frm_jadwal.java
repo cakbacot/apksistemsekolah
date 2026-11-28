@@ -35,11 +35,11 @@ ResultSet rs;
     public frm_jadwal() {
         UITheme.setup();
         initComponents();
-        UITheme.applyWindowIcon(this);
         JSpinner.DateEditor timeEditor = new JSpinner.DateEditor(kjam, "HH:mm");
         kjam.setEditor(timeEditor);
         kjam.setValue(new java.util.Date());
         applyCustomStyling();
+        UITheme.configureResponsiveWindow(this, null, 0.85, 0.84, 1100, 640, 800, 480);
         kosong();
         aktif();
         datatable();

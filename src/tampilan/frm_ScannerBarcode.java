@@ -35,8 +35,7 @@ public class frm_ScannerBarcode extends JDialog {
         UITheme.styleSecondaryButton(btnTutup);
 
         setTitle("Pemindai Kartu Pelajar (Barcode)");
-        setSize(620, 505);
-        setLocationRelativeTo(parent);
+        UITheme.configureResponsiveWindow(this, parent, 0.54, 0.66, 640, 510, 480, 380);
 
         addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

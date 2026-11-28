@@ -20,8 +20,8 @@ public class pop_up_siswa extends javax.swing.JFrame {
     public pop_up_siswa(menu_tranksaksi parent) {
         UITheme.setup();
         initComponents();
-        UITheme.applyWindowIcon(this);
         applyModernTheme();
+        UITheme.configureResponsiveWindow(this, parent, 0.58, 0.68, 700, 480, 500, 360);
         this.parentForm = parent;
         datatable();
     }

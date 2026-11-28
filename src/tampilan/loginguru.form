@@ -7,7 +7,6 @@
     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
       <Color blue="ff" green="ff" red="ff" type="rgb"/>
     </Property>
-    <Property name="resizable" type="boolean" value="false"/>
   </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
@@ -29,16 +28,16 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
-              <Component id="jPanel1" min="-2" pref="380" max="-2" attributes="0"/>
+              <Component id="jPanel1" min="-2" pref="400" max="-2" attributes="0"/>
               <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-              <Component id="jPanel2" min="-2" pref="540" max="-2" attributes="0"/>
+              <Component id="jPanel2" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="jPanel1" pref="560" max="32767" attributes="0"/>
-          <Component id="jPanel2" alignment="0" pref="560" max="32767" attributes="0"/>
+          <Component id="jPanel1" pref="540" max="32767" attributes="0"/>
+          <Component id="jPanel2" alignment="0" pref="540" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
   </Layout>
@@ -56,11 +55,11 @@
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="2" attributes="0">
-                      <Component id="lblBrandTag" alignment="2" pref="308" max="32767" attributes="0"/>
+                      <Component id="lblBrandTag" alignment="2" pref="328" max="32767" attributes="0"/>
                       <Component id="lbl_logo" alignment="2" min="-2" pref="148" max="-2" attributes="0"/>
-                      <Component id="lblBrandTitle" alignment="2" pref="308" max="32767" attributes="0"/>
-                      <Component id="lblBrandDesc" alignment="2" pref="308" max="32767" attributes="0"/>
-                      <Component id="lblBrandFooter" alignment="2" pref="308" max="32767" attributes="0"/>
+                      <Component id="lblBrandTitle" alignment="2" pref="328" max="32767" attributes="0"/>
+                      <Component id="lblBrandDesc" alignment="2" pref="328" max="32767" attributes="0"/>
+                      <Component id="lblBrandFooter" alignment="2" pref="328" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
               </Group>
@@ -69,17 +68,17 @@
         <DimensionLayout dim="1">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
+                  <EmptySpace pref="44" max="32767" attributes="0"/>
                   <Component id="lblBrandTag" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
                   <Component id="lbl_logo" min="-2" pref="148" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                   <Component id="lblBrandTitle" min="-2" pref="54" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                   <Component id="lblBrandDesc" min="-2" pref="46" max="-2" attributes="0"/>
-                  <EmptySpace pref="129" max="32767" attributes="0"/>
+                  <EmptySpace pref="80" max="32767" attributes="0"/>
                   <Component id="lblBrandFooter" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -154,44 +153,44 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="75" max="-2" attributes="0"/>
+                  <EmptySpace pref="64" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Component id="lblRoleBadge" pref="390" max="32767" attributes="0"/>
-                      <Component id="jLabel3" pref="390" max="32767" attributes="0"/>
-                      <Component id="lblSubtitle" pref="390" max="32767" attributes="0"/>
-                      <Component id="jLabel1" pref="390" max="32767" attributes="0"/>
-                      <Component id="nip" pref="390" max="32767" attributes="0"/>
-                      <Component id="jLabel2" pref="390" max="32767" attributes="0"/>
-                      <Component id="pass" pref="390" max="32767" attributes="0"/>
-                      <Component id="login" pref="390" max="32767" attributes="0"/>
-                      <Component id="kembali" pref="390" max="32767" attributes="0"/>
+                      <Component id="lblRoleBadge" pref="400" max="32767" attributes="0"/>
+                      <Component id="jLabel3" pref="400" max="32767" attributes="0"/>
+                      <Component id="lblSubtitle" pref="400" max="32767" attributes="0"/>
+                      <Component id="jLabel1" pref="400" max="32767" attributes="0"/>
+                      <Component id="nip" pref="400" max="32767" attributes="0"/>
+                      <Component id="jLabel2" pref="400" max="32767" attributes="0"/>
+                      <Component id="pass" pref="400" max="32767" attributes="0"/>
+                      <Component id="login" pref="400" max="32767" attributes="0"/>
+                      <Component id="kembali" pref="400" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="75" max="32767" attributes="0"/>
+                  <EmptySpace pref="64" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
         <DimensionLayout dim="1">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
+                  <EmptySpace pref="48" max="32767" attributes="0"/>
                   <Component id="lblRoleBadge" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                   <Component id="jLabel3" min="-2" pref="34" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                   <Component id="lblSubtitle" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                   <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                   <Component id="nip" min="-2" pref="42" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                   <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                   <Component id="pass" min="-2" pref="42" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                   <Component id="login" min="-2" pref="44" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   <Component id="kembali" min="-2" pref="40" max="-2" attributes="0"/>
-                  <EmptySpace pref="105" max="32767" attributes="0"/>
+                  <EmptySpace pref="56" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
