@@ -2,3 +2,5 @@
 /dist/
 /nbproject/private/
 /database/db_sekolah.sql
+/packaging/
+/release/
