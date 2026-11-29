@@ -5,6 +5,7 @@
 /release/AplikasiSekolah/database/
 /release/AplikasiSekolah/*.exe/
 /release/AplikasiSekolah/projectpemvis.jar
+*.exe
 
 .env
 *.env
@@ -13,7 +14,7 @@ db.properties
 *.key
 *.pem
 *.jks
-
+*.iss
 *.log
 
 Thumbs.db
