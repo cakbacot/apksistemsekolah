@@ -202,7 +202,7 @@ public class dashboardguru extends javax.swing.JFrame {
         babsen.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         babsen.setForeground(new java.awt.Color(203, 213, 225));
         babsen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resource/ui_sb_absen.png"))); // NOI18N
-        babsen.setText("Presensi Siswa");
+        babsen.setText("Presensi");
         babsen.setBorderPainted(false);
         babsen.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         babsen.setFocusPainted(false);
@@ -334,7 +334,7 @@ public class dashboardguru extends javax.swing.JFrame {
                 .addComponent(lblRoleGuru)
                 .addGap(1, 1, 1)
                 .addComponent(lab_login)
-                .addContainerGap(6, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -386,7 +386,7 @@ public class dashboardguru extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
