@@ -38,39 +38,39 @@ ORDER BY p.tgl_pelanggaran]]>
 	<pageHeader>
 		<band height="175" splitType="Stretch">
 			<staticText>
-				<reportElement uuid="46b55eb8-5aff-451b-a499-8b6b809689fa" x="89" y="144" width="376" height="31"/>
+				<reportElement x="89" y="144" width="376" height="31" uuid="46b55eb8-5aff-451b-a499-8b6b809689fa"/>
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[LAPORAN SISWA ]]></text>
+				<text><![CDATA[LAPORAN PELANGGARAN PER SISWA]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="967d054c-e25c-48a2-9794-76ace94c72a3" x="166" y="14" width="376" height="31"/>
+				<reportElement x="166" y="14" width="376" height="31" uuid="967d054c-e25c-48a2-9794-76ace94c72a3"/>
 				<textElement textAlignment="Center">
 					<font size="24" isBold="true"/>
 				</textElement>
 				<text><![CDATA[SMPN 259 JAKARTA ]]></text>
 			</staticText>
 			<image isUsingCache="true">
-				<reportElement uuid="05eefc39-4475-463b-8c26-2962eec94967" x="0" y="14" width="166" height="109"/>
+				<reportElement x="0" y="14" width="166" height="109" uuid="05eefc39-4475-463b-8c26-2962eec94967"/>
 				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement uuid="441aa532-2a3a-4e86-9741-09bacb164198" x="166" y="62" width="376" height="31"/>
+				<reportElement x="166" y="62" width="376" height="31" uuid="441aa532-2a3a-4e86-9741-09bacb164198"/>
 				<textElement textAlignment="Center">
 					<font size="12" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Jakarta, Jl. Laksamana VIII No.4, RT.15/RW.4, Bambu Apus, Kec. Cipayung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13890]]></text>
 			</staticText>
 			<line>
-				<reportElement uuid="5c835cdd-e1a4-4efb-afb2-7d191e781ced" x="0" y="128" width="555" height="3"/>
+				<reportElement x="0" y="128" width="555" height="3" uuid="5c835cdd-e1a4-4efb-afb2-7d191e781ced"/>
 			</line>
 		</band>
 	</pageHeader>
 	<columnHeader>
 		<band height="21" splitType="Stretch">
 			<staticText>
-				<reportElement uuid="f9ea4601-45b1-427e-bd53-f7186c897154" x="25" y="1" width="100" height="20"/>
+				<reportElement x="25" y="1" width="100" height="20" uuid="f9ea4601-45b1-427e-bd53-f7186c897154"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 					<topPen lineWidth="1.0" lineStyle="Solid"/>
@@ -84,7 +84,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<text><![CDATA[NISN]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="85a515e5-9659-48ab-9a89-5d72a33fec80" x="125" y="1" width="100" height="20"/>
+				<reportElement x="125" y="1" width="100" height="20" uuid="85a515e5-9659-48ab-9a89-5d72a33fec80"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 					<topPen lineWidth="1.0" lineStyle="Solid"/>
@@ -98,7 +98,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<text><![CDATA[Nama Siswa]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="74f55ffa-6e39-4b3b-bbb5-e4a99656b4c6" x="225" y="1" width="100" height="20"/>
+				<reportElement x="225" y="1" width="100" height="20" uuid="74f55ffa-6e39-4b3b-bbb5-e4a99656b4c6"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 					<topPen lineWidth="1.0" lineStyle="Solid"/>
@@ -112,7 +112,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<text><![CDATA[kelas]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="0f689895-190c-4927-98c3-2e48d7e2aa80" x="325" y="1" width="100" height="20"/>
+				<reportElement x="325" y="1" width="100" height="20" uuid="0f689895-190c-4927-98c3-2e48d7e2aa80"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 					<topPen lineWidth="1.0" lineStyle="Solid"/>
@@ -126,7 +126,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<text><![CDATA[Tanggal]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="e13cdff0-f539-4167-b8e7-40c80f16b65d" x="425" y="1" width="100" height="20"/>
+				<reportElement x="425" y="1" width="100" height="20" uuid="e13cdff0-f539-4167-b8e7-40c80f16b65d"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 					<topPen lineWidth="1.0" lineStyle="Solid"/>
@@ -144,7 +144,7 @@ ORDER BY p.tgl_pelanggaran]]>
 	<detail>
 		<band height="20" splitType="Stretch">
 			<textField>
-				<reportElement uuid="46d29bc9-b025-4712-85b3-9233034ed3a5" x="25" y="0" width="100" height="20"/>
+				<reportElement x="25" y="0" width="100" height="20" uuid="46d29bc9-b025-4712-85b3-9233034ed3a5"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -156,7 +156,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<textFieldExpression><![CDATA[""+$F{nisn}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="9d3e71c3-aea3-46cf-b177-04e1a22f18c8" x="125" y="0" width="100" height="20"/>
+				<reportElement x="125" y="0" width="100" height="20" uuid="9d3e71c3-aea3-46cf-b177-04e1a22f18c8"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -168,7 +168,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<textFieldExpression><![CDATA[""+$F{nama}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="7e7c6536-224b-4e04-a5f2-9ec56beb6c71" x="225" y="0" width="100" height="20"/>
+				<reportElement x="225" y="0" width="100" height="20" uuid="7e7c6536-224b-4e04-a5f2-9ec56beb6c71"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -180,7 +180,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<textFieldExpression><![CDATA[""+$F{kelas}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="1f4784e1-46a0-421c-8be2-fe98e8d222a5" x="325" y="0" width="100" height="20"/>
+				<reportElement x="325" y="0" width="100" height="20" uuid="1f4784e1-46a0-421c-8be2-fe98e8d222a5"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -192,7 +192,7 @@ ORDER BY p.tgl_pelanggaran]]>
 				<textFieldExpression><![CDATA[""+$F{tgl_pelanggaran}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement uuid="80b0d305-a331-4c3d-aea5-6a12e55a2f56" x="425" y="0" width="100" height="20"/>
+				<reportElement x="425" y="0" width="100" height="20" uuid="80b0d305-a331-4c3d-aea5-6a12e55a2f56"/>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -208,22 +208,21 @@ ORDER BY p.tgl_pelanggaran]]>
 	<columnFooter>
 		<band height="152" splitType="Stretch">
 			<textField pattern="EEEEE dd MMMMM yyyy">
-				<reportElement uuid="641ab243-8132-49b7-9edd-908dcb74d397" x="395" y="18" width="130" height="19"/>
-				<textElement/>
+				<reportElement x="395" y="18" width="130" height="19" uuid="641ab243-8132-49b7-9edd-908dcb74d397"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement uuid="faa80218-d153-465a-ac72-6648023b5ae3" x="361" y="114" width="177" height="20"/>
+				<reportElement x="361" y="114" width="177" height="20" uuid="faa80218-d153-465a-ac72-6648023b5ae3"/>
 				<textElement textAlignment="Center"/>
 				<text><![CDATA[Junawan, M.Pd.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="f716dcf6-05a9-4565-a81b-3c697299ff3d" x="361" y="57" width="177" height="20"/>
+				<reportElement x="361" y="57" width="177" height="20" uuid="f716dcf6-05a9-4565-a81b-3c697299ff3d"/>
 				<textElement textAlignment="Center"/>
 				<text><![CDATA[Kepala Sekolah SMPN 259 Jakarta]]></text>
 			</staticText>
 			<staticText>
-				<reportElement uuid="6b6eea02-2e2e-4319-aa25-44c0e1f54d27" x="404" y="37" width="100" height="20"/>
+				<reportElement x="404" y="37" width="100" height="20" uuid="6b6eea02-2e2e-4319-aa25-44c0e1f54d27"/>
 				<textElement textAlignment="Center"/>
 				<text><![CDATA[Mengetahui]]></text>
 			</staticText>

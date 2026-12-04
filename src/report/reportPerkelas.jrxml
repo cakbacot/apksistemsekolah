@@ -220,7 +220,7 @@ ORDER BY k.kelas, p.tgl_pelanggaran, s.nama]]>
 			<staticText>
 				<reportElement x="354" y="125" width="177" height="20" uuid="e1fe0a13-ddda-4b83-8468-db46229155c2"/>
 				<textElement textAlignment="Center"/>
-				<text><![CDATA[Hesti wahyuni, S.Pd.]]></text>
+				<text><![CDATA[Junawan, M.Pd.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="354" y="68" width="177" height="20" uuid="f6a4c38f-6f99-4db1-b69e-bff5d85dc83a"/>

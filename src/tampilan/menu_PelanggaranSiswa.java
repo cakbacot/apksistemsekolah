@@ -73,20 +73,41 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
 
         UITheme.styleTable(tblpelanggaran, jScrollPane3);
     }
+    private JasperPrint fillLaporanPelanggaran(String reportBaseName, HashMap<String, Object> param) throws Exception {
+        String appHome = System.getProperty("app.home");
+        java.io.File jrxmlAppHome = (appHome != null && !appHome.trim().isEmpty())
+                ? new java.io.File(appHome.trim(), "src/report/" + reportBaseName + ".jrxml")
+                : null;
+        java.io.File jrxmlLocal = new java.io.File("src/report/" + reportBaseName + ".jrxml");
+
+        if (jrxmlAppHome != null && jrxmlAppHome.exists()) {
+            JasperReport jr = JasperCompileManager.compileReport(jrxmlAppHome.getAbsolutePath());
+            return JasperFillManager.fillReport(jr, param, con);
+        }
+        if (jrxmlLocal.exists()) {
+            JasperReport jr = JasperCompileManager.compileReport(jrxmlLocal.getAbsolutePath());
+            return JasperFillManager.fillReport(jr, param, con);
+        }
+        InputStream jasperStream = getClass().getResourceAsStream("/report/" + reportBaseName + ".jasper");
+        if (jasperStream != null) {
+            return JasperFillManager.fillReport(jasperStream, param, con);
+        }
+        InputStream jrxmlStream = getClass().getResourceAsStream("/report/" + reportBaseName + ".jrxml");
+        JasperReport jr = JasperCompileManager.compileReport(jrxmlStream);
+        return JasperFillManager.fillReport(jr, param, con);
+    }
+
     private void cetakSiswa(String nis) {
         try {
             HashMap<String, Object> param = new HashMap<>();
             param.put("nis", nis);   // String, sesuai parameter di report
-
-            JasperReport jr = JasperCompileManager.compileReport(
-                "src/report/reportPersiswa.jrxml");
             param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-                InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png"); 
+            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             if (logoStream == null) {
                 System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
             }
             param.put("logo", logoStream);
-            JasperPrint jp = JasperFillManager.fillReport(jr, param, con);
+            JasperPrint jp = fillLaporanPelanggaran("reportPersiswa", param);
             JasperViewer.viewReport(jp, false);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Gagal cetak: " + e.getMessage());
@@ -102,16 +123,13 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
             HashMap<String, Object> param = new HashMap<>();
             param.put("bulan", bulan);
             param.put("tahun", tahun);
-
-            JasperReport jr = JasperCompileManager.compileReport(
-                "src/report/reportPerbulan.jrxml");   // pakai .jrxml, bukan .jasper
             param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png"); 
-        if (logoStream == null) {
-            System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
-        }
-        param.put("logo", logoStream);
-            JasperPrint jp = JasperFillManager.fillReport(jr, param, con);
+            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
+            if (logoStream == null) {
+                System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
+            }
+            param.put("logo", logoStream);
+            JasperPrint jp = fillLaporanPelanggaran("reportPerbulan", param);
             JasperViewer.viewReport(jp, false);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Gagal cetak: " + e.getMessage());
@@ -123,16 +141,13 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
         try {
             HashMap<String, Object> param = new HashMap<>();
             param.put("kelas", kelas);   // String, sesuai parameter di report
-
-            JasperReport jr = JasperCompileManager.compileReport(
-                "src/report/reportPerkelas.jrxml");
-             param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png"); 
-        if (logoStream == null) {
-            System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
-        }
-        param.put("logo", logoStream);
-            JasperPrint jp = JasperFillManager.fillReport(jr, param, con);
+            param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
+            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
+            if (logoStream == null) {
+                System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
+            }
+            param.put("logo", logoStream);
+            JasperPrint jp = fillLaporanPelanggaran("reportPerkelas", param);
 
             if (jp.getPages().isEmpty()) {
                 JOptionPane.showMessageDialog(this,
@@ -141,8 +156,6 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
             }
 
             JasperViewer.viewReport(jp, false);
-            // Kalau mau langsung dialog printer tanpa preview:
-            // JasperPrintManager.printReport(jp, true);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Gagal cetak: " + e.getMessage());
         }

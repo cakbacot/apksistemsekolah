@@ -151,19 +151,29 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
 
     public void cetakData(String text) {
         try {
-            String path = "/report/nota.jasper";
             java.util.Map<String, Object> map = new java.util.HashMap<String, Object>();
+            map.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
             String noTrx = (text != null && !text.trim().isEmpty()) ? text.trim() : trank.getText().trim();
             map.put("no_transaksi", noTrx);
             java.io.InputStream logoStream = openLogoSekolahStream();
             if (logoStream != null) {
                 map.put("logo", logoStream);
             }
-            net.sf.jasperreports.engine.JasperPrint printReport = JasperFillManager.fillReport(
-                    getClass().getResourceAsStream(path),
-                    map,
-                    koneksi.koneksi.getConnection()
-            );
+            java.io.File fileJasper = new java.io.File("./src/report/nota.jasper");
+            net.sf.jasperreports.engine.JasperPrint printReport;
+            if (fileJasper.exists()) {
+                printReport = JasperFillManager.fillReport(
+                        fileJasper.getAbsolutePath(),
+                        map,
+                        koneksi.koneksi.getConnection()
+                );
+            } else {
+                printReport = JasperFillManager.fillReport(
+                        getClass().getResourceAsStream("/report/nota.jasper"),
+                        map,
+                        koneksi.koneksi.getConnection()
+                );
+            }
 
             JasperViewer.viewReport(printReport, false);
 
@@ -174,17 +184,27 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
 
     public void cetak() {
         try {
-            String path = "/report/reportkeuangan.jasper";
             java.util.HashMap<String, Object> parameter = new java.util.HashMap<String, Object>();
+            parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
             java.io.InputStream logoStream = openLogoSekolahStream();
             if (logoStream != null) {
                 parameter.put("logo", logoStream);
             }
-            net.sf.jasperreports.engine.JasperPrint printReport = JasperFillManager.fillReport(
-                    getClass().getResourceAsStream(path),
-                    parameter,
-                    koneksi.koneksi.getConnection()
-            );
+            java.io.File fileJasper = new java.io.File("./src/report/reportkeuangan.jasper");
+            net.sf.jasperreports.engine.JasperPrint printReport;
+            if (fileJasper.exists()) {
+                printReport = JasperFillManager.fillReport(
+                        fileJasper.getAbsolutePath(),
+                        parameter,
+                        koneksi.koneksi.getConnection()
+                );
+            } else {
+                printReport = JasperFillManager.fillReport(
+                        getClass().getResourceAsStream("/report/reportkeuangan.jasper"),
+                        parameter,
+                        koneksi.koneksi.getConnection()
+                );
+            }
 
             JasperViewer.viewReport(printReport, false);
         } catch (Exception ex) {

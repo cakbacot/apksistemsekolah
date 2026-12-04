@@ -142,14 +142,19 @@ public class menu_absenGuru extends javax.swing.JInternalFrame {
 
     public void cetak() {
         try {
-            String path = "./src/report/reportGuruprib.jasper";
             HashMap<String, Object> parameter = new HashMap<String, Object>();
             parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
             java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             parameter.put("logo", logoStream);
             String guruLogin = GuruSession.getNip();
             parameter.put("paramKdGuru", guruLogin);
-            JasperPrint print = JasperFillManager.fillReport(path, parameter, con);
+            java.io.File fileJasper = new java.io.File("./src/report/reportGuruprib.jasper");
+            JasperPrint print;
+            if (fileJasper.exists()) {
+                print = JasperFillManager.fillReport(fileJasper.getAbsolutePath(), parameter, con);
+            } else {
+                print = JasperFillManager.fillReport(getClass().getResourceAsStream("/report/reportGuruprib.jasper"), parameter, con);
+            }
             JasperViewer.viewReport(print, false);
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -159,13 +164,17 @@ public class menu_absenGuru extends javax.swing.JInternalFrame {
 
     public void cetakAbsenGuru() {
         try {
-            String path = "./src/report/reportGuru.jasper";
-
             HashMap<String, Object> parameter = new HashMap<String, Object>();
             parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
             java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             parameter.put("logo", logoStream);
-            JasperPrint print = JasperFillManager.fillReport(path, parameter, con);
+            java.io.File fileJasper = new java.io.File("./src/report/reportGuru.jasper");
+            JasperPrint print;
+            if (fileJasper.exists()) {
+                print = JasperFillManager.fillReport(fileJasper.getAbsolutePath(), parameter, con);
+            } else {
+                print = JasperFillManager.fillReport(getClass().getResourceAsStream("/report/reportGuru.jasper"), parameter, con);
+            }
             JasperViewer.viewReport(print, false);
 
         } catch (Exception ex) {
