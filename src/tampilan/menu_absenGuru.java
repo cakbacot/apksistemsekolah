@@ -145,7 +145,7 @@ public class menu_absenGuru extends javax.swing.JInternalFrame {
             String path = "./src/report/reportGuruprib.jasper";
             HashMap<String, Object> parameter = new HashMap<String, Object>();
             parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.jpeg");
+            java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             parameter.put("logo", logoStream);
             String guruLogin = GuruSession.getNip();
             parameter.put("paramKdGuru", guruLogin);
@@ -163,7 +163,7 @@ public class menu_absenGuru extends javax.swing.JInternalFrame {
 
             HashMap<String, Object> parameter = new HashMap<String, Object>();
             parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.jpeg");
+            java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             parameter.put("logo", logoStream);
             JasperPrint print = JasperFillManager.fillReport(path, parameter, con);
             JasperViewer.viewReport(print, false);

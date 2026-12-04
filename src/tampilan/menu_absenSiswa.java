@@ -85,7 +85,7 @@ public class menu_absenSiswa extends javax.swing.JInternalFrame {
             String path = "./src/report/reportSiswa.jasper";
             HashMap<String, Object> parameter = new HashMap<String, Object>();
             parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.jpeg");
+            java.io.InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             parameter.put("logo", logoStream);
             parameter.put("paramKelas", kelasYangDipilih);
             parameter.put("paramIdGuru", idGuruLogin);

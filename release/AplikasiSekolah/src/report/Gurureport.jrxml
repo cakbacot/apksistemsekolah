@@ -5,7 +5,7 @@
 	<property name="ireport.y" value="0"/>
 	<parameter name="logo" class="java.io.InputStream">
 		<parameterDescription><![CDATA[]]></parameterDescription>
-		<defaultValueExpression><![CDATA[$P{REPORT_CLASS_LOADER}.getResourceAsStream("logosekolah.jpeg")]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA[$P{REPORT_CLASS_LOADER}.getResourceAsStream("resource/logosekolah.png")]]></defaultValueExpression>
 	</parameter>
 	<queryString>
 		<![CDATA[SELECT

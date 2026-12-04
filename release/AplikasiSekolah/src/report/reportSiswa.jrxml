@@ -4,7 +4,7 @@
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="logo" class="java.io.InputStream">
-		<defaultValueExpression><![CDATA[$P{REPORT_CLASS_LOADER}.getResourceAsStream("resource/logosekolah.jpeg")]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA[$P{REPORT_CLASS_LOADER}.getResourceAsStream("resource/logosekolah.png")]]></defaultValueExpression>
 	</parameter>
 	<parameter name="paramIdGuru" class="java.lang.String"/>
 	<parameter name="paramKelas" class="java.lang.String"/>

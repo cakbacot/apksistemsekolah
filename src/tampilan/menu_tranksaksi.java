@@ -146,11 +146,7 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
     }
 
     private java.io.InputStream openLogoSekolahStream() {
-        java.io.InputStream in = getClass().getResourceAsStream("/resource/logosekolah.png");
-        if (in == null) {
-            in = getClass().getResourceAsStream("/resource/logosekolah.jpeg");
-        }
-        return in;
+        return getClass().getResourceAsStream("/resource/logosekolah.png");
     }
 
     public void cetakData(String text) {

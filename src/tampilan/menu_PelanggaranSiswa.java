@@ -81,7 +81,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
             JasperReport jr = JasperCompileManager.compileReport(
                 "src/report/reportPersiswa.jrxml");
             param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-                InputStream logoStream = getClass().getResourceAsStream("/resource/logoSekolah.png"); 
+                InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png"); 
             if (logoStream == null) {
                 System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
             }
@@ -106,7 +106,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
             JasperReport jr = JasperCompileManager.compileReport(
                 "src/report/reportPerbulan.jrxml");   // pakai .jrxml, bukan .jasper
             param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            InputStream logoStream = getClass().getResourceAsStream("/resource/logoSekolah.png"); 
+            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png"); 
         if (logoStream == null) {
             System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
         }
@@ -127,7 +127,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
             JasperReport jr = JasperCompileManager.compileReport(
                 "src/report/reportPerkelas.jrxml");
              param.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            InputStream logoStream = getClass().getResourceAsStream("/resource/logoSekolah.png"); 
+            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png"); 
         if (logoStream == null) {
             System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
         }

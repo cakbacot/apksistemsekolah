@@ -79,7 +79,7 @@ public class menu_kelas extends javax.swing.JInternalFrame {
 
             HashMap<String, Object> parameter = new HashMap<String, Object>();
             parameter.put(net.sf.jasperreports.engine.JRParameter.REPORT_LOCALE, new java.util.Locale("id", "ID"));
-            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.jpeg");
+            InputStream logoStream = getClass().getResourceAsStream("/resource/logosekolah.png");
             if (logoStream == null) {
                 System.out.println("GAGAL: File gambar tidak ditemukan di resources!");
             }
