@@ -68,6 +68,7 @@ public class koneksi {
             activeMariaDbDir = mariaDbDir;
             connection = connectEmbeddedMariaDb(mariaDbDir);
             if (connection != null) {
+                ensureTransaksiSchema(connection);
                 con = connection;
                 return connection;
             }
@@ -82,12 +83,64 @@ public class koneksi {
         data.setPassword(DB_PASS);
         try {
             connection = data.getConnection();
+            ensureTransaksiSchema(connection);
             con = connection;
             System.out.println("Koneksi Sukses (Port " + DEFAULT_PORT + ")");
         } catch (SQLException se) {
             System.out.println("Koneksi gagal " + se);
         }
         return connection;
+    }
+
+    private static void ensureTransaksiSchema(Connection conn) {
+        if (conn == null) {
+            return;
+        }
+        try (Statement st = conn.createStatement()) {
+            boolean hasTable = false;
+            try (ResultSet rsTbl = st.executeQuery("SHOW TABLES LIKE 'tbl_transaksi'")) {
+                hasTable = rsTbl.next();
+            }
+            if (!hasTable) {
+                st.executeUpdate("CREATE TABLE `tbl_transaksi` ("
+                        + "`no_transaksi` varchar(15) NOT NULL,"
+                        + "`tgl` date DEFAULT NULL,"
+                        + "`nisn` varchar(15) NOT NULL,"
+                        + "`jumlah_bayar` int(11) NOT NULL DEFAULT 0,"
+                        + "`bulan_bayar` varchar(20) DEFAULT NULL,"
+                        + "`tahun_bayar` varchar(10) DEFAULT NULL,"
+                        + "PRIMARY KEY (`no_transaksi`),"
+                        + "KEY `nisn` (`nisn`)"
+                        + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+                return;
+            }
+
+            List<String> existingCols = new ArrayList<String>();
+            try (ResultSet rsCols = st.executeQuery("SHOW COLUMNS FROM `tbl_transaksi`")) {
+                while (rsCols.next()) {
+                    String field = rsCols.getString("Field");
+                    if (field != null) {
+                        existingCols.add(field.toLowerCase());
+                    }
+                }
+            }
+
+            st.executeUpdate("ALTER TABLE `tbl_transaksi` "
+                    + "MODIFY `no_transaksi` varchar(15) NOT NULL, "
+                    + "MODIFY `nisn` varchar(15) NOT NULL");
+
+            if (!existingCols.contains("jumlah_bayar")) {
+                st.executeUpdate("ALTER TABLE `tbl_transaksi` ADD COLUMN `jumlah_bayar` int(11) NOT NULL DEFAULT 0");
+            }
+            if (!existingCols.contains("bulan_bayar")) {
+                st.executeUpdate("ALTER TABLE `tbl_transaksi` ADD COLUMN `bulan_bayar` varchar(20) DEFAULT NULL");
+            }
+            if (!existingCols.contains("tahun_bayar")) {
+                st.executeUpdate("ALTER TABLE `tbl_transaksi` ADD COLUMN `tahun_bayar` varchar(10) DEFAULT NULL");
+            }
+        } catch (Exception ex) {
+            System.err.println("Peringatan sinkronisasi skema tbl_transaksi: " + ex.getMessage());
+        }
     }
 
     private static Connection connectEmbeddedMariaDb(File mariaDbDir) {

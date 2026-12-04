@@ -132,11 +132,11 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
 
         int nominalBayar = 0;
 
-        if (k.contains("XII")) {
+        if (k.startsWith("9") || k.contains(" 9") || k.contains("IX") || k.contains("XII")) {
             nominalBayar = 250000;
-        } else if (k.contains("XI")) {
+        } else if (k.startsWith("8") || k.contains(" 8") || k.contains("VIII") || k.contains("XI")) {
             nominalBayar = 200000;
-        } else if (k.contains("X")) {
+        } else if (k.startsWith("7") || k.contains(" 7") || k.contains("VII") || k.contains("X")) {
             nominalBayar = 150000;
         } else {
             nominalBayar = 0;
@@ -145,11 +145,24 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
         nominal.setText(String.valueOf(nominalBayar));
     }
 
+    private java.io.InputStream openLogoSekolahStream() {
+        java.io.InputStream in = getClass().getResourceAsStream("/resource/logosekolah.png");
+        if (in == null) {
+            in = getClass().getResourceAsStream("/resource/logosekolah.jpeg");
+        }
+        return in;
+    }
+
     public void cetakData(String text) {
         try {
             String path = "/report/nota.jasper";
             java.util.Map<String, Object> map = new java.util.HashMap<String, Object>();
-            map.put("no_transaksi", trank.getText());
+            String noTrx = (text != null && !text.trim().isEmpty()) ? text.trim() : trank.getText().trim();
+            map.put("no_transaksi", noTrx);
+            java.io.InputStream logoStream = openLogoSekolahStream();
+            if (logoStream != null) {
+                map.put("logo", logoStream);
+            }
             net.sf.jasperreports.engine.JasperPrint printReport = JasperFillManager.fillReport(
                     getClass().getResourceAsStream(path),
                     map,
@@ -167,6 +180,10 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
         try {
             String path = "/report/reportkeuangan.jasper";
             java.util.HashMap<String, Object> parameter = new java.util.HashMap<String, Object>();
+            java.io.InputStream logoStream = openLogoSekolahStream();
+            if (logoStream != null) {
+                parameter.put("logo", logoStream);
+            }
             net.sf.jasperreports.engine.JasperPrint printReport = JasperFillManager.fillReport(
                     getClass().getResourceAsStream(path),
                     parameter,
@@ -536,24 +553,52 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_bcariActionPerformed
 
     private void simpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_simpanActionPerformed
-        if (txtnisn.getText().trim().isEmpty() || trank.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Data belum lengkap!");
+        String nisnInput = txtnisn.getText().trim();
+        String noTrxInput = trank.getText().trim();
+        String bulanInput = cbmonth.getSelectedItem().toString().trim();
+        String tahunInput = txtyear.getText().trim();
+
+        if (nisnInput.isEmpty() || noTrxInput.isEmpty() || tahunInput.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Data belum lengkap! Pastikan siswa dan tahun tagihan sudah diisi.");
             return;
         }
 
         try {
-            String sql = "INSERT INTO tbl_transaksi (no_transaksi, nisn, jumlah_bayar, bulan_bayar, tahun_bayar) VALUES (?, ?, ?, ?, ?)";
-            java.sql.PreparedStatement ps = koneksi.koneksi.getConnection().prepareStatement(sql);
+            java.sql.Connection conn = koneksi.koneksi.getConnection();
 
-            ps.setString(1, trank.getText());
-            ps.setString(2, txtnisn.getText());
-            ps.setString(3, nominal.getText());
-            ps.setString(4, cbmonth.getSelectedItem().toString());
-            ps.setString(5, txtyear.getText());
+            String cekSql = "SELECT no_transaksi FROM tbl_transaksi "
+                    + "WHERE TRIM(nisn) = ? AND LOWER(TRIM(bulan_bayar)) = LOWER(?) AND TRIM(tahun_bayar) = ? LIMIT 1";
+            try (java.sql.PreparedStatement psCek = conn.prepareStatement(cekSql)) {
+                psCek.setString(1, nisnInput);
+                psCek.setString(2, bulanInput);
+                psCek.setString(3, tahunInput);
+                try (java.sql.ResultSet rsCek = psCek.executeQuery()) {
+                    if (rsCek.next()) {
+                        String noTrxLama = rsCek.getString("no_transaksi");
+                        JOptionPane.showMessageDialog(
+                                this,
+                                "Siswa dengan NISN " + nisnInput + " (" + nama.getText() + ") sudah melakukan pembayaran di bulan "
+                                + bulanInput + " tahun " + tahunInput + "!\n(No. Transaksi sebelumnya: " + noTrxLama + ")",
+                                "Peringatan Pembayaran Ganda",
+                                JOptionPane.WARNING_MESSAGE
+                        );
+                        return;
+                    }
+                }
+            }
 
-            ps.executeUpdate();
+            String sql = "INSERT INTO tbl_transaksi (no_transaksi, tgl, nisn, jumlah_bayar, bulan_bayar, tahun_bayar) VALUES (?, CURDATE(), ?, ?, ?, ?)";
+            try (java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, noTrxInput);
+                ps.setString(2, nisnInput);
+                ps.setString(3, nominal.getText().trim());
+                ps.setString(4, bulanInput);
+                ps.setString(5, tahunInput);
+                ps.executeUpdate();
+            }
+
             JOptionPane.showMessageDialog(this, "Pembayaran Berhasil Disimpan!");
-            cetakData(trank.getText());
+            cetakData(noTrxInput);
             kosong();
             generateNoTransaksi();
             datatable();

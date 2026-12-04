@@ -50,7 +50,7 @@ public class pop_up_siswa extends javax.swing.JFrame {
         String cariitem = txtcari.getText();
 
         try {
-            String sql = "SELECT s.nisn, s.nama, k.kelas AS nama_kelas "
+            String sql = "SELECT s.nisn, s.nama, COALESCE(k.kelas, s.kelas) AS nama_kelas "
                     + "FROM tbl_siswa s "
                     + "LEFT JOIN tbl_kelas k ON s.kelas = k.id_kelas "
                     + "WHERE s.nisn LIKE ? OR s.nama LIKE ? ORDER BY s.nisn ASC";

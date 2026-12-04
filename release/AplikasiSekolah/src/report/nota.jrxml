@@ -1,226 +1,433 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" language="groovy" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="54e13058-8685-40ca-8f32-2812997cdfed">
-	<property name="ireport.zoom" value="1.7715610000000017"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="nota" pageWidth="595" pageHeight="430" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="54e13058-8685-40ca-8f32-2812997cdfed">
+	<property name="ireport.zoom" value="1.5"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="no_transaksi" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{REPORT_CLASS_LOADER}.getResourceAsStream("resource/logosekolah.png")]]></defaultValueExpression>
+	</parameter>
 	<queryString>
-		<![CDATA[select * from tbl_transaksi
-left join tbl_siswa on tbl_transaksi.nisn = tbl_siswa.nisn
-where tbl_transaksi.no_transaksi = $P{no_transaksi}]]>
+		<![CDATA[SELECT
+    t.no_transaksi,
+    t.tgl,
+    t.nisn,
+    t.jumlah_bayar,
+    t.bulan_bayar,
+    t.tahun_bayar,
+    COALESCE(s.nama, '-') AS nama,
+    COALESCE(k.kelas, s.jurusan, s.kelas, '-') AS nama_kelas,
+    COALESCE(s.angkatan, '-') AS angkatan
+FROM tbl_transaksi t
+LEFT JOIN tbl_siswa s ON t.nisn = s.nisn
+LEFT JOIN tbl_kelas k ON s.kelas = k.id_kelas
+WHERE t.no_transaksi = $P{no_transaksi}]]>
 	</queryString>
-	<field name="no_transaksi" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="nisn" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="jumlah_bayar" class="java.lang.Integer">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="bulan_bayar" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="tahun_bayar" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="nama" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="tgl_lahir" class="java.sql.Date">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="alamat" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="notelp" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="jkel" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="angkatan" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="nama_wali" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="no_wali" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="jurusan" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="kelas" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
+	<field name="no_transaksi" class="java.lang.String"/>
+	<field name="tgl" class="java.sql.Date"/>
+	<field name="nisn" class="java.lang.String"/>
+	<field name="jumlah_bayar" class="java.lang.Integer"/>
+	<field name="bulan_bayar" class="java.lang.String"/>
+	<field name="tahun_bayar" class="java.lang.String"/>
+	<field name="nama" class="java.lang.String"/>
+	<field name="nama_kelas" class="java.lang.String"/>
+	<field name="angkatan" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<title>
-		<band height="62" splitType="Stretch">
-			<staticText>
-				<reportElement x="145" y="0" width="258" height="43" uuid="b306c65b-a4d0-40fc-8605-5780f86ee280"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="24" isBold="true"/>
-				</textElement>
-				<text><![CDATA[NOTA PEMBAYARAN]]></text>
-			</staticText>
-		</band>
-	</title>
-	<pageHeader>
-		<band height="58" splitType="Stretch"/>
-	</pageHeader>
-	<columnHeader>
-		<band height="20" splitType="Stretch">
-			<staticText>
-				<reportElement x="0" y="0" width="97" height="20" uuid="6acad70a-cb52-4e20-9f8b-1d6655fa8fca"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<text><![CDATA[nisn]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="242" y="0" width="71" height="20" uuid="0b9f64d4-5cdd-4fce-8449-cebb8f6367c1"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<text><![CDATA[kelas]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="313" y="0" width="69" height="20" uuid="796a4ac5-8dcb-4cd4-b6d5-60ffc45073ea"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<text><![CDATA[bulan_bayar]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="382" y="0" width="103" height="20" uuid="3e393037-db48-48f8-8899-697fe6ceec4c"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<text><![CDATA[angkatan]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="485" y="0" width="70" height="20" uuid="635b8775-f4e3-4ea9-a8fb-075a87834984"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<text><![CDATA[jumlah_bayar]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="97" y="0" width="145" height="20" uuid="4d41375d-323a-4c9a-8dce-8dab67a2c220"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<text><![CDATA[nama]]></text>
-			</staticText>
-		</band>
-	</columnHeader>
 	<detail>
-		<band height="155" splitType="Stretch">
-			<textField>
-				<reportElement x="0" y="0" width="97" height="20" uuid="a40f4bc7-2fce-4a6d-a6b5-5b3c4830cef9"/>
-				<box>
+		<band height="385" splitType="Stretch">
+			<!-- Card Luar Receipt -->
+			<rectangle radius="8">
+				<reportElement x="0" y="0" width="555" height="380" forecolor="#CBD5E1" backcolor="#FFFFFF" uuid="10000001-0000-0000-0000-000000000001"/>
+				<graphicElement>
 					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
+				</graphicElement>
+			</rectangle>
+			<!-- Header Banner -->
+			<rectangle radius="8">
+				<reportElement x="1" y="1" width="553" height="84" forecolor="#F8FAFC" backcolor="#F8FAFC" uuid="10000001-0000-0000-0000-000000000002"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" isUsingCache="true" onErrorType="Blank">
+				<reportElement x="16" y="10" width="64" height="64" uuid="10000001-0000-0000-0000-000000000003"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="90" y="11" width="310" height="22" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000004"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SMPN 259 JAKARTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="33" width="310" height="26" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000005"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[Jl. Laksamana VIII No.4, RT.15/RW.4, Bambu Apus, Kec. Cipayung, Kota Jakarta Timur, DKI Jakarta 13890]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="60" width="310" height="16" forecolor="#1D4ED8" uuid="10000001-0000-0000-0000-000000000006"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[KWITANSI / BUKTI PEMBAYARAN RESMI]]></text>
+			</staticText>
+			<!-- Badge LUNAS di Kanan Atas -->
+			<rectangle radius="6">
+				<reportElement x="425" y="14" width="112" height="28" forecolor="#16A34A" backcolor="#DCFCE7" uuid="10000001-0000-0000-0000-000000000007"/>
+				<graphicElement>
+					<pen lineWidth="1.25"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="425" y="14" width="112" height="28" forecolor="#15803D" uuid="10000001-0000-0000-0000-000000000008"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LUNAS]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="405" y="46" width="132" height="15" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000009"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No: " + ($F{no_transaksi} != null ? $F{no_transaksi} : "-")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="405" y="61" width="132" height="14" forecolor="#64748B" uuid="10000001-0000-0000-0000-000000000010"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tgl: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{tgl} != null ? $F{tgl} : new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<!-- Garis Pemisah Kop -->
+			<line>
+				<reportElement x="0" y="85" width="555" height="1" forecolor="#1E3A8A" uuid="10000001-0000-0000-0000-000000000011"/>
+				<graphicElement>
+					<pen lineWidth="1.75"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="0" y="88" width="555" height="1" forecolor="#94A3B8" uuid="10000001-0000-0000-0000-000000000012"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<!-- Informasi Siswa & Tagihan (2 Kolom) -->
+			<staticText>
+				<reportElement x="20" y="100" width="90" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000013"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[No. Transaksi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="100" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000014"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="100" width="165" height="18" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000015"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_transaksi}]]></textFieldExpression>
+			</textField>
+
+			<staticText>
+				<reportElement x="20" y="120" width="90" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000016"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NISN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="120" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000017"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="120" width="165" height="18" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000018"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{nisn}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="97" y="0" width="145" height="20" uuid="a8c03ba9-f2cb-4a5a-800c-be9687c7a2d0"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
+
+			<staticText>
+				<reportElement x="20" y="140" width="90" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000019"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nama Peserta Didik]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="140" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000020"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="140" width="165" height="18" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000021"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="242" y="0" width="71" height="20" uuid="9c02a0e6-40cd-411b-be07-f816f3d78308"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textFieldExpression><![CDATA[$F{kelas}]]></textFieldExpression>
+
+			<!-- Kolom Kanan Metadata -->
+			<staticText>
+				<reportElement x="295" y="100" width="95" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000022"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Kelas / Angkatan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="100" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000023"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="398" y="100" width="137" height="18" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000024"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{nama_kelas} != null ? $F{nama_kelas} : "-") + " / " + ($F{angkatan} != null ? $F{angkatan} : "-")]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="313" y="0" width="69" height="20" uuid="777805ab-8763-4442-b04d-640e42e00125"/>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textFieldExpression><![CDATA[$F{bulan_bayar}]]></textFieldExpression>
+
+			<staticText>
+				<reportElement x="295" y="120" width="95" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000025"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Periode Tagihan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="120" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000026"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="398" y="120" width="137" height="18" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000027"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bulan_bayar} != null ? $F{bulan_bayar} : "-") + " " + ($F{tahun_bayar} != null ? $F{tahun_bayar} : "")]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="382" y="0" width="103" height="20" uuid="ed0c4dc4-7416-4397-b513-8b082572f284"/>
+
+			<staticText>
+				<reportElement x="295" y="140" width="95" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000028"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Metode / Ket.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="140" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000029"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="398" y="140" width="137" height="18" forecolor="#15803D" uuid="10000001-0000-0000-0000-000000000030"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tunai - Lunas]]></text>
+			</staticText>
+
+			<!-- Tabel Rincian Pembayaran -->
+			<staticText>
+				<reportElement mode="Opaque" x="20" y="170" width="35" height="24" forecolor="#0F172A" backcolor="#E8EEF5" uuid="10000001-0000-0000-0000-000000000031"/>
 				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
 				</box>
-				<textFieldExpression><![CDATA[$F{angkatan}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="485" y="0" width="70" height="20" uuid="a8fbf05a-ecd0-42da-8352-66bf751a7118"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="55" y="170" width="235" height="24" forecolor="#0F172A" backcolor="#E8EEF5" uuid="10000001-0000-0000-0000-000000000032"/>
+				<box leftPadding="8">
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Rincian Pembayaran]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="290" y="170" width="95" height="24" forecolor="#0F172A" backcolor="#E8EEF5" uuid="10000001-0000-0000-0000-000000000033"/>
 				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
 				</box>
-				<textFieldExpression><![CDATA[$F{jumlah_bayar}]]></textFieldExpression>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Periode]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="385" y="170" width="60" height="24" forecolor="#0F172A" backcolor="#E8EEF5" uuid="10000001-0000-0000-0000-000000000034"/>
+				<box>
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Keterangan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="445" y="170" width="90" height="24" forecolor="#0F172A" backcolor="#E8EEF5" uuid="10000001-0000-0000-0000-000000000035"/>
+				<box rightPadding="8">
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nominal (Rp)]]></text>
+			</staticText>
+
+			<!-- Baris Item -->
+			<staticText>
+				<reportElement x="20" y="194" width="35" height="26" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000036"/>
+				<box>
+					<pen lineWidth="0.75" lineColor="#CBD5E1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[1]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="55" y="194" width="235" height="26" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000037"/>
+				<box leftPadding="8">
+					<pen lineWidth="0.75" lineColor="#CBD5E1"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pembayaran Administrasi Sekolah (Kelas " + ($F{nama_kelas} != null ? $F{nama_kelas} : "-") + ")"]]></textFieldExpression>
 			</textField>
-			<line>
-				<reportElement x="0" y="0" width="555" height="1" uuid="a0011fe1-c46f-4ab2-957e-3bf4d32360c6"/>
-			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="290" y="194" width="95" height="26" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000038"/>
+				<box>
+					<pen lineWidth="0.75" lineColor="#CBD5E1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bulan_bayar} != null ? $F{bulan_bayar} : "-") + " " + ($F{tahun_bayar} != null ? $F{tahun_bayar} : "")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="385" y="194" width="60" height="26" forecolor="#15803D" uuid="10000001-0000-0000-0000-000000000039"/>
+				<box>
+					<pen lineWidth="0.75" lineColor="#CBD5E1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LUNAS]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="445" y="194" width="90" height="26" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000040"/>
+				<box rightPadding="8">
+					<pen lineWidth="0.75" lineColor="#CBD5E1"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rp " + new java.text.DecimalFormat("#,##0").format($F{jumlah_bayar} != null ? $F{jumlah_bayar} : 0).replace(',', '.')]]></textFieldExpression>
+			</textField>
+
+			<!-- Baris Total -->
+			<staticText>
+				<reportElement mode="Opaque" x="20" y="220" width="425" height="28" forecolor="#0F172A" backcolor="#F1F5F9" uuid="10000001-0000-0000-0000-000000000041"/>
+				<box rightPadding="12">
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL PEMBAYARAN DITERIMA]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="445" y="220" width="90" height="28" forecolor="#1D4ED8" backcolor="#F1F5F9" uuid="10000001-0000-0000-0000-000000000042"/>
+				<box rightPadding="8">
+					<pen lineWidth="0.75" lineColor="#94A3B8"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rp " + new java.text.DecimalFormat("#,##0").format($F{jumlah_bayar} != null ? $F{jumlah_bayar} : 0).replace(',', '.')]]></textFieldExpression>
+			</textField>
+
+			<!-- Stempel Konfirmasi Lunas & Catatan Kaki -->
+			<rectangle radius="5">
+				<reportElement x="20" y="268" width="245" height="46" forecolor="#16A34A" backcolor="#F0FDF4" uuid="10000001-0000-0000-0000-000000000043"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Dashed"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="30" y="274" width="225" height="18" forecolor="#15803D" uuid="10000001-0000-0000-0000-000000000044"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[STATUS PEMBAYARAN : LUNAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="30" y="292" width="225" height="16" forecolor="#166534" uuid="10000001-0000-0000-0000-000000000045"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[Telah diterima dan diverifikasi oleh Tata Usaha.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="322" width="260" height="28" forecolor="#64748B" uuid="10000001-0000-0000-0000-000000000046"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="8" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[* Harap simpan nota/kwitansi ini sebagai bukti pembayaran administrasi yang sah di SMPN 259 Jakarta.]]></text>
+			</staticText>
+
+			<!-- Blok Tanda Tangan Petugas -->
+			<textField>
+				<reportElement x="345" y="262" width="190" height="16" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000047"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Jakarta, " + new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id", "ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="345" y="278" width="190" height="16" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000048"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Petugas Administrasi / Bendahara,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="345" y="338" width="190" height="16" forecolor="#0F172A" uuid="10000001-0000-0000-0000-000000000049"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Tata Usaha SMPN 259 Jakarta]]></text>
+			</staticText>
 		</band>
 	</detail>
-	<columnFooter>
-		<band height="45" splitType="Stretch"/>
-	</columnFooter>
-	<pageFooter>
-		<band height="54" splitType="Stretch"/>
-	</pageFooter>
-	<summary>
-		<band height="42" splitType="Stretch"/>
-	</summary>
 </jasperReport>
