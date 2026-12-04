@@ -190,7 +190,7 @@ FROM
 			<staticText>
 				<reportElement x="342" y="122" width="177" height="20" uuid="b96a6b58-c483-4717-aea4-f4920711e2b1"/>
 				<textElement textAlignment="Center"/>
-				<text><![CDATA[Hesti wahyuni, S.Pd.]]></text>
+				<text><![CDATA[Junawan, M.Pd.]]></text>
 			</staticText>
 			<textField pattern="EEEEE dd MMMMM yyyy">
 				<reportElement x="372" y="26" width="130" height="19" uuid="b9c019a8-05c7-47b5-96d6-f7adc3abc6e2"/>

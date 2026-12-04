@@ -218,7 +218,7 @@ FROM
 			<staticText>
 				<reportElement x="322" y="102" width="177" height="20" uuid="4570fc76-3d1a-42a8-a7c6-d8c7f502d80b"/>
 				<textElement textAlignment="Center"/>
-				<text><![CDATA[Hesti wahyuni, S.Pd.]]></text>
+				<text><![CDATA[Junawan, M.Pd.]]></text>
 			</staticText>
 		</band>
 	</columnFooter>

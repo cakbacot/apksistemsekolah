@@ -110,10 +110,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
         if (cbjurusan.getItemCount() > 0) {
             cbjurusan.setSelectedIndex(0);
         }
-
-        if (cbkls.getItemCount() > 0) {
-            cbkls.setSelectedIndex(0);
-        }
+        loadKelasByJurusan(null);
         if (bkartu != null) {
             bkartu.setVisible(false);
         }
@@ -308,7 +305,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
     protected void datatable() {
         Object[] Baris = {
             "NISN", "Nama", "Tanggal", "Alamat", "No. Telepon",
-            "Jenis Kelamin", "Angkatan", "Nama Wali", "No Wali", "Jurusan", "Kelas"
+            "Jenis Kelamin", "Angkatan", "Nama Wali", "No Wali", "Kelas", "Penempatan Kelas"
         };
 
         tabmode = new DefaultTableModel(null, Baris);
@@ -317,7 +314,11 @@ public class menu_siswa extends javax.swing.JInternalFrame {
         String cariitem = txtcari.getText();
 
         try {
-            String sql = "SELECT * FROM tbl_siswa WHERE nisn LIKE ? OR nama LIKE ? ORDER BY nisn ASC";
+            String sql = "SELECT s.*, COALESCE(k.kelas, s.kelas) AS penempatan_kelas "
+                    + "FROM tbl_siswa s "
+                    + "LEFT JOIN tbl_kelas k ON s.kelas = k.id_kelas "
+                    + "WHERE s.nisn LIKE ? OR s.nama LIKE ? "
+                    + "ORDER BY s.nisn ASC";
             PreparedStatement stat = con.prepareStatement(sql);
 
             stat.setString(1, "%" + cariitem + "%");
@@ -326,6 +327,12 @@ public class menu_siswa extends javax.swing.JInternalFrame {
             ResultSet hasil = stat.executeQuery();
 
             while (hasil.next()) {
+                String penempatan = hasil.getString("penempatan_kelas");
+                String tingkat = extractTingkat(hasil.getString("jurusan"));
+                if (tingkat.isEmpty()) {
+                    tingkat = extractTingkat(penempatan);
+                }
+
                 tabmode.addRow(new Object[]{
                     hasil.getString("nisn"),
                     hasil.getString("nama"),
@@ -336,8 +343,8 @@ public class menu_siswa extends javax.swing.JInternalFrame {
                     hasil.getString("angkatan"),
                     hasil.getString("nama_wali"),
                     hasil.getString("no_wali"),
-                    hasil.getString("jurusan"),
-                    hasil.getString("kelas")
+                    tingkat,
+                    penempatan
                 });
             }
 
@@ -346,41 +353,90 @@ public class menu_siswa extends javax.swing.JInternalFrame {
         }
     }
 
-    private void loadKelasByJurusan(String jurusan) {
-        try {
-            String sql = "SELECT kelas FROM tbl_kelas WHERE kelas LIKE ?";
-            PreparedStatement pst = con.prepareStatement(sql);
-            pst.setString(1, "%" + jurusan + "%");
-
-            ResultSet rs = pst.executeQuery();
-
-            cbkls.removeAllItems();
-            cbkls.addItem("-- Pilih Kelas --");
-
-            while (rs.next()) {
-                cbkls.addItem(rs.getString("kelas"));
+    private String extractTingkat(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String s = raw.trim().toUpperCase(Locale.ROOT);
+        if (s.isEmpty()) {
+            return "";
+        }
+        if (s.startsWith("VIII")) {
+            return "8";
+        }
+        if (s.startsWith("VII")) {
+            return "7";
+        }
+        if (s.startsWith("IX")) {
+            return "9";
+        }
+        StringBuilder digits = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (Character.isDigit(ch)) {
+                digits.append(ch);
+            } else {
+                break;
             }
+        }
+        if (digits.length() > 0) {
+            return digits.toString();
+        }
+        return s;
+    }
 
+    private void loadKelasByJurusan(String tingkat) {
+        cbkls.removeAllItems();
+        cbkls.addItem("-- Pilih Penempatan --");
+
+        if (tingkat == null || tingkat.trim().isEmpty() || tingkat.startsWith("--")) {
+            return;
+        }
+
+        String targetTingkat = extractTingkat(tingkat);
+
+        try {
+            String sql = "SELECT kelas FROM tbl_kelas ORDER BY LENGTH(kelas) ASC, kelas ASC";
+            try (PreparedStatement pst = con.prepareStatement(sql);
+                 ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    String namaKelas = rs.getString("kelas");
+                    if (namaKelas != null && extractTingkat(namaKelas).equals(targetTingkat)) {
+                        cbkls.addItem(namaKelas);
+                    }
+                }
+            }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal load kelas: " + e);
+            JOptionPane.showMessageDialog(null, "Gagal load penempatan kelas: " + e);
         }
     }
 
     private void loadJurusan() {
+        cbjurusan.removeAllItems();
+        cbjurusan.addItem("-- Pilih Kelas --");
+
+        java.util.Set<String> tingkatSet = new java.util.LinkedHashSet<String>();
+        tingkatSet.add("7");
+        tingkatSet.add("8");
+        tingkatSet.add("9");
+
         try {
-            String sql = "SELECT DISTINCT SUBSTRING_INDEX(kelas, '-', -1) AS jurusan FROM tbl_kelas";
-            PreparedStatement pst = con.prepareStatement(sql);
-            ResultSet rs = pst.executeQuery();
-
-            cbjurusan.removeAllItems();
-            cbjurusan.addItem("-- Pilih Jurusan --");
-
-            while (rs.next()) {
-                cbjurusan.addItem(rs.getString("jurusan"));
+            String sql = "SELECT kelas FROM tbl_kelas ORDER BY LENGTH(kelas) ASC, kelas ASC";
+            try (PreparedStatement pst = con.prepareStatement(sql);
+                 ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    String t = extractTingkat(rs.getString("kelas"));
+                    if (!t.isEmpty()) {
+                        tingkatSet.add(t);
+                    }
+                }
             }
-
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal load jurusan: " + e);
+            JOptionPane.showMessageDialog(null, "Gagal load kelas: " + e);
+        }
+
+        for (String t : tingkatSet) {
+            cbjurusan.addItem(t);
         }
     }
 
@@ -486,7 +542,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(51, 65, 85));
-        jLabel10.setText("Jurusan");
+        jLabel10.setText("Kelas");
 
         cbjurusan.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cbjurusan.addActionListener(new java.awt.event.ActionListener() {
@@ -497,7 +553,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(51, 65, 85));
-        jLabel11.setText("Kelas");
+        jLabel11.setText("Penempatan Kelas");
 
         cbkls.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
@@ -595,7 +651,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
                 .addGap(20, 20, 20)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblSubtitleSiswa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblSubtitleSiswa, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
@@ -777,13 +833,13 @@ public class menu_siswa extends javax.swing.JInternalFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel13)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 69, Short.MAX_VALUE)
                         .addComponent(bcetak))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(txtcari, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                        .addComponent(txtcari, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
                         .addGap(10, 10, 10)
                         .addComponent(bcari, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 333, Short.MAX_VALUE))
                 .addGap(22, 22, 22))
         );
         jPanel2Layout.setVerticalGroup(
@@ -808,7 +864,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20)
                 .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(24, 24, 24))
@@ -870,11 +926,14 @@ public class menu_siswa extends javax.swing.JInternalFrame {
         try {
             String namaKelas = cbkls.getSelectedItem().toString();
             String idKelas = "";
-            String sqlCariID = "SELECT id_kelas FROM tbl_kelas WHERE kelas = '" + namaKelas + "'";
-            Statement st = con.createStatement();
-            ResultSet rsID = st.executeQuery(sqlCariID);
-            if (rsID.next()) {
-                idKelas = rsID.getString("id_kelas");
+            String sqlCariID = "SELECT id_kelas FROM tbl_kelas WHERE kelas = ?";
+            try (PreparedStatement pstCari = con.prepareStatement(sqlCariID)) {
+                pstCari.setString(1, namaKelas);
+                try (ResultSet rsID = pstCari.executeQuery()) {
+                    if (rsID.next()) {
+                        idKelas = rsID.getString("id_kelas");
+                    }
+                }
             }
 
             String sql = "INSERT INTO tbl_siswa (nisn,nama,tgl_lahir,alamat,notelp,jkel,angkatan,nama_wali,no_wali,jurusan,kelas) VALUES (?,?,?,?,?,?,?,?,?,?,?)";
@@ -915,17 +974,20 @@ public class menu_siswa extends javax.swing.JInternalFrame {
             java.sql.Date sqlDate = new java.sql.Date(dctgl.getDate().getTime());
 
             if (cbjurusan.getSelectedIndex() == 0 || cbkls.getSelectedIndex() == 0) {
-                JOptionPane.showMessageDialog(null, "Pilih jurusan dan kelas!");
+                JOptionPane.showMessageDialog(null, "Pilih kelas dan penempatan kelas!");
                 return;
             }
 
             String namaKelas = cbkls.getSelectedItem().toString();
             String idKelas = "";
-            String sqlCariID = "SELECT id_kelas FROM tbl_kelas WHERE kelas = '" + namaKelas + "'";
-            Statement st = con.createStatement();
-            ResultSet rsID = st.executeQuery(sqlCariID);
-            if (rsID.next()) {
-                idKelas = rsID.getString("id_kelas");
+            String sqlCariID = "SELECT id_kelas FROM tbl_kelas WHERE kelas = ?";
+            try (PreparedStatement pstCari = con.prepareStatement(sqlCariID)) {
+                pstCari.setString(1, namaKelas);
+                try (ResultSet rsID = pstCari.executeQuery()) {
+                    if (rsID.next()) {
+                        idKelas = rsID.getString("id_kelas");
+                    }
+                }
             }
 
             String sql = "UPDATE tbl_siswa SET nama=?, tgl_lahir=?, alamat=?, notelp=?, jkel=?, angkatan=?, nama_wali=?, no_wali=?, jurusan=?, kelas=? WHERE nisn=?";
@@ -1001,14 +1063,23 @@ public class menu_siswa extends javax.swing.JInternalFrame {
 
         txtnmwali.setText(h);
         txtnowali.setText(i);
-        cbjurusan.setSelectedItem(j);
-        loadKelasByJurusan(j);
+        String tingkat = extractTingkat(j);
+        if (tingkat.isEmpty()) {
+            tingkat = extractTingkat(k);
+        }
+        cbjurusan.setSelectedItem(tingkat);
+        loadKelasByJurusan(tingkat);
         cbkls.setSelectedItem(k);
         txtnisn.setText(a);
         txtnm.setText(b);
         txtalamat.setText(d);
         txttelp.setText(e);
-        cbjk.setSelectedItem(f);
+        for (int idx = 0; idx < cbjk.getItemCount(); idx++) {
+            if (cbjk.getItemAt(idx).equalsIgnoreCase(f)) {
+                cbjk.setSelectedIndex(idx);
+                break;
+            }
+        }
         txtangkatan.setText(g);
 
         try {
