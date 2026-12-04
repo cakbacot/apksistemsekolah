@@ -48,7 +48,7 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
         UITheme.styleTextField(trank, "Nomor transaksi otomatis");
         UITheme.styleTextField(txtnisn, "Pilih peserta didik...");
         UITheme.styleTextField(txtyear, "Contoh: 2026");
-        UITheme.styleTextField(txtCariTrx, "Cari transaksi / NISN / nama...");
+        UITheme.styleTextField(txtCariTrx, "Cari transaksi / NIS / nama...");
         UITheme.styleComboBox(cbmonth);
 
         UITheme.styleActionButton(bcari, "SOFT", "/resource/ui_act_search.png");
@@ -90,7 +90,7 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
     public void datatable() {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("No Transaksi");
-        model.addColumn("NISN");
+        model.addColumn("NIS");
         model.addColumn("Nama");
         model.addColumn("Bulan");
         model.addColumn("Tahun");
@@ -274,7 +274,7 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(51, 65, 85));
-        jLabel1.setText("NISN Peserta Didik");
+        jLabel1.setText("NIS Peserta Didik");
 
         bcari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resource/ui_act_search.png"))); // NOI18N
         bcari.setText("Pilih Siswa");
@@ -593,7 +593,7 @@ public class menu_tranksaksi extends javax.swing.JInternalFrame {
                         String noTrxLama = rsCek.getString("no_transaksi");
                         JOptionPane.showMessageDialog(
                                 this,
-                                "Siswa dengan NISN " + nisnInput + " (" + nama.getText() + ") sudah melakukan pembayaran di bulan "
+                                "Siswa dengan NIS " + nisnInput + " (" + nama.getText() + ") sudah melakukan pembayaran di bulan "
                                 + bulanInput + " tahun " + tahunInput + "!\n(No. Transaksi sebelumnya: " + noTrxLama + ")",
                                 "Peringatan Pembayaran Ganda",
                                 JOptionPane.WARNING_MESSAGE

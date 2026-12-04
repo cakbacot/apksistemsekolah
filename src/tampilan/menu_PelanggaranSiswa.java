@@ -45,7 +45,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
         UITheme.styleCard(jPanel1);
         UITheme.styleCard(jPanel2);
 
-        UITheme.styleTextField(txtnisn, "Masukkan NISN siswa...");
+        UITheme.styleTextField(txtnisn, "Masukkan NIS siswa...");
 
         UITheme.styleTextField(txtnama, "Nama siswa otomatis terisi");
         txtnama.putClientProperty("JTextField.showClearButton", Boolean.FALSE);
@@ -60,7 +60,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
         UITheme.styleDateChooser(tglIinput);
         UITheme.styleComboBox(cbkategori);
         UITheme.styleTextArea(txtketerangan, jScrollPane2, "Tuliskan kronologi atau keterangan pelanggaran...");
-        UITheme.styleTextField(txtcarisiswa, "Ketik NISN atau nama siswa...");
+        UITheme.styleTextField(txtcarisiswa, "Ketik NIS atau nama siswa...");
 
         UITheme.styleActionButton(bcarisiswa, "SOFT", "/resource/ui_act_search.png");
         UITheme.styleActionButton(btnScanNISN, "NAVY", null);
@@ -329,11 +329,11 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
 
         lblFormSub.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblFormSub.setForeground(new java.awt.Color(100, 116, 139));
-        lblFormSub.setText("Pindai kartu pelajar atau cari NISN untuk mencatat pelanggaran");
+        lblFormSub.setText("Pindai kartu pelajar atau cari NIS untuk mencatat pelanggaran");
 
         jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel16.setForeground(new java.awt.Color(51, 65, 85));
-        jLabel16.setText("NISN Siswa");
+        jLabel16.setText("NIS Siswa");
 
         txtnisn.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtnisn.addActionListener(new java.awt.event.ActionListener() {
@@ -718,7 +718,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
         String nisn = txtnisn.getText().trim();
 
         if (nisn.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Masukkan NISN terlebih dahulu!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Masukkan NIS terlebih dahulu!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -734,7 +734,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
                         txtnama.setText(rs.getString("nama"));
                         txtkelas.setText(rs.getString("kelas"));
                     } else {
-                        JOptionPane.showMessageDialog(this, "Siswa dengan NISN " + nisn + " tidak ditemukan", "Peringatan", JOptionPane.WARNING_MESSAGE);
+                        JOptionPane.showMessageDialog(this, "Siswa dengan NIS " + nisn + " tidak ditemukan", "Peringatan", JOptionPane.WARNING_MESSAGE);
                         txtnama.setText("");
                         txtkelas.setText("");
                     }
@@ -920,7 +920,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
                 txtketerangan.requestFocus();
             } else {
                 javax.swing.JOptionPane.showMessageDialog(this,
-                        "NISN: " + nisn + " tidak terdaftar!",
+                        "NIS: " + nisn + " tidak terdaftar!",
                         "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
                 txtnisn.setText("");
                 txtnama.setText("");
@@ -937,7 +937,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
     private void simpanPelanggaran() {
         String nisn = txtnisn.getText().trim();
         if (nisn.isEmpty() || txtnama.getText().trim().isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Silakan Scan kartu siswa atau cari NISN terlebih dahulu!");
+            javax.swing.JOptionPane.showMessageDialog(this, "Silakan Scan kartu siswa atau cari NIS terlebih dahulu!");
             return;
         }
 
@@ -981,7 +981,7 @@ public class menu_PelanggaranSiswa extends javax.swing.JInternalFrame {
             pst.close();
         } catch (java.sql.SQLIntegrityConstraintViolationException e) {
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "NISN tidak valid / tidak ada di tbl_siswa!",
+                    "NIS tidak valid / tidak ada di tbl_siswa!",
                     "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Gagal menyimpan: " + e.getMessage());

@@ -145,7 +145,7 @@ WHERE t.no_transaksi = $P{no_transaksi}]]>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NISN]]></text>
+				<text><![CDATA[NIS]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="110" y="120" width="8" height="18" forecolor="#475569" uuid="10000001-0000-0000-0000-000000000017"/>

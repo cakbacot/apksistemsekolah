@@ -20,3 +20,5 @@ db.properties
 Thumbs.db
 desktop.ini
 .DS_Store
+
+release/*.zip

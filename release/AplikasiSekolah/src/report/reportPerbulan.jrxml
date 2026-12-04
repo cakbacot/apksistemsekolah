@@ -95,7 +95,7 @@ ORDER BY p.tgl_pelanggaran, k.kelas, s.nama]]>
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NISN]]></text>
+				<text><![CDATA[NIS]]></text>
 			</staticText>
 			<staticText>
 				<reportElement uuid="063f5074-e9db-4f9d-b447-86f14f97b279" x="429" y="2" width="100" height="20"/>

@@ -63,7 +63,7 @@ WHERE s.nisn = $P{nisn}]]>
 				<textElement verticalAlignment="Top">
 					<font fontName="SansSerif" size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NISN]]></text>
+				<text><![CDATA[NIS]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="47" y="46" width="5" height="12" forecolor="#334155" uuid="d62b7ecc-a535-4e97-ab58-d2431b9e3831"/>

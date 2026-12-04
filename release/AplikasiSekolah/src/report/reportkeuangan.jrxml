@@ -110,7 +110,7 @@ ORDER BY t.no_transaksi DESC]]>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NISN]]></text>
+				<text><![CDATA[NIS]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="167" y="0" width="138" height="24" backcolor="#E8EEF5" uuid="20000001-0000-0000-0000-000000000010"/>

@@ -32,7 +32,7 @@ public class pop_up_siswa extends javax.swing.JFrame {
 
     private void applyModernTheme() {
         UITheme.styleCard(pnlCard);
-        UITheme.styleTextField(txtcari, "Masukkan NISN atau nama peserta didik...");
+        UITheme.styleTextField(txtcari, "Masukkan NIS atau nama peserta didik...");
         UITheme.styleActionButton(bcari, "SEARCH", "/resource/ui_act_search.png");
         UITheme.styleTable(tblsiswa, jScrollPane1);
     }
@@ -43,7 +43,7 @@ public class pop_up_siswa extends javax.swing.JFrame {
             return;
         }
 
-        Object[] Baris = {"NISN", "Nama", "Kelas"};
+        Object[] Baris = {"NIS", "Nama", "Kelas"};
         DefaultTableModel tabmode = new DefaultTableModel(null, Baris);
         tblsiswa.setModel(tabmode);
 

@@ -61,7 +61,7 @@ public class menu_absenSiswa extends javax.swing.JInternalFrame {
         UITheme.styleComboBox(cbkelas);
         UITheme.styleDateChooser(tglTemu);
         UITheme.styleSpinner(jTemu);
-        UITheme.styleTextField(txtcarisiswa, "Cari NISN atau nama siswa...");
+        UITheme.styleTextField(txtcarisiswa, "Cari NIS atau nama siswa...");
         UITheme.styleActionButton(bsimpan, "SAVE", "/resource/ui_act_save.png");
         UITheme.styleActionButton(bbatal, "RESET", "/resource/ui_act_reset.png");
         UITheme.styleActionButton(print, "PRINT", null);
@@ -119,7 +119,7 @@ public class menu_absenSiswa extends javax.swing.JInternalFrame {
     }
 
     protected void datatable() {
-        String[] baris = {"NISN", "Nama Siswa", "Jenis Kelamin (L/P)", "Kehadiran"};
+        String[] baris = {"NIS", "Nama Siswa", "Jenis Kelamin (L/P)", "Kehadiran"};
         DefaultTableModel modelBaru = new DefaultTableModel(null, baris) {
             @Override
             public Class<?> getColumnClass(int columnIndex) {
@@ -404,7 +404,7 @@ public class menu_absenSiswa extends javax.swing.JInternalFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "NISN", "Nama Siswa", "Jenis Kelamin (L/P)", "Kehadiran"
+                "NIS", "Nama Siswa", "Jenis Kelamin (L/P)", "Kehadiran"
             }
         ) {
             Class[] types = new Class [] {

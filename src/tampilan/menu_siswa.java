@@ -61,7 +61,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
         UITheme.styleCard(jPanel1);
         UITheme.styleCard(jPanel2);
 
-        UITheme.styleTextField(txtnisn, "Masukkan NISN...");
+        UITheme.styleTextField(txtnisn, "Masukkan NIS...");
         UITheme.styleTextField(txtangkatan, "Tahun (cth: 2025)");
         UITheme.styleTextField(txtnm, "Masukkan nama lengkap siswa...");
         UITheme.styleComboBox(cbjk);
@@ -72,7 +72,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
         UITheme.styleTextArea(txtalamat, jScrollPane2, "Masukkan alamat lengkap...");
         UITheme.styleTextField(txtnmwali, "Nama orang tua / wali...");
         UITheme.styleTextField(txtnowali, "No. telepon wali...");
-        UITheme.styleTextField(txtcari, "Cari NISN atau nama siswa...");
+        UITheme.styleTextField(txtcari, "Cari NIS atau nama siswa...");
 
         UITheme.styleActionButton(bsimpan, "SAVE", "/resource/ui_act_save.png");
         UITheme.styleActionButton(bubah, "EDIT", "/resource/ui_act_edit.png");
@@ -149,7 +149,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
             }
 
             if (jp.getPages().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Data siswa dengan NISN " + nis + " tidak ditemukan!");
+                JOptionPane.showMessageDialog(this, "Data siswa dengan NIS " + nis + " tidak ditemukan!");
                 return;
             }
 
@@ -304,7 +304,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
 
     protected void datatable() {
         Object[] Baris = {
-            "NISN", "Nama", "Tanggal", "Alamat", "No. Telepon",
+            "NIS", "Nama", "Tanggal", "Alamat", "No. Telepon",
             "Jenis Kelamin", "Angkatan", "Nama Wali", "No Wali", "Kelas", "Penempatan Kelas"
         };
 
@@ -508,7 +508,7 @@ public class menu_siswa extends javax.swing.JInternalFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(51, 65, 85));
-        jLabel2.setText("NISN");
+        jLabel2.setText("NIS");
 
         txtnisn.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 

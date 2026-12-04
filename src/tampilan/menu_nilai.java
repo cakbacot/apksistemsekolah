@@ -46,7 +46,7 @@ public class menu_nilai extends javax.swing.JInternalFrame {
         UITheme.styleComboBox(cbkelas);
         UITheme.styleComboBox(cbmapel);
         UITheme.styleTextField(txnilai, "Masukkan skor (0 - 100)...");
-        UITheme.styleTextField(txcari, "Cari NISN atau nama siswa...");
+        UITheme.styleTextField(txcari, "Cari NIS atau nama siswa...");
 
         UITheme.styleActionButton(save, "SAVE", "/resource/ui_act_save.png");
         UITheme.styleActionButton(change, "EDIT", "/resource/ui_act_edit.png");
@@ -78,7 +78,7 @@ public class menu_nilai extends javax.swing.JInternalFrame {
                 return false;
             }
         };
-        tabmode.addColumn("NISN");
+        tabmode.addColumn("NIS");
         tabmode.addColumn("Nama Siswa");
         tabmode.addColumn("Tugas");
         tabmode.addColumn("UTS");
@@ -301,7 +301,7 @@ public class menu_nilai extends javax.swing.JInternalFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(100, 116, 139));
-        jLabel2.setText("NISN Siswa");
+        jLabel2.setText("NIS Siswa");
 
         lblnisn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblnisn.setForeground(new java.awt.Color(15, 23, 42));
@@ -513,7 +513,7 @@ public class menu_nilai extends javax.swing.JInternalFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "NISN", "Nama Siswa", "Tugas", "UTS", "UAS"
+                "NIS", "Nama Siswa", "Tugas", "UTS", "UAS"
             }
         ) {
             boolean[] canEdit = new boolean [] {

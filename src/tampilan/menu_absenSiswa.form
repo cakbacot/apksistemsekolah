@@ -413,7 +413,7 @@
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="4" rowCount="4">
-                        <Column editable="false" title="NISN" type="java.lang.Object"/>
+                        <Column editable="false" title="NIS" type="java.lang.Object"/>
                         <Column editable="false" title="Nama Siswa" type="java.lang.Object"/>
                         <Column editable="false" title="Jenis Kelamin (L/P)" type="java.lang.Object"/>
                         <Column editable="true" title="Kehadiran" type="java.lang.Boolean"/>
